@@ -1,18 +1,24 @@
 defmodule GuessingGame do
-  @moduledoc """
-  Documentation for `GuessingGame`.
-  """
+  use Application
 
-  @doc """
-  Hello world.
+  def start(_type, _args) do
+    main()
+    Supervisor.start_link([], strategy: :one_for_one)
+  end
 
-  ## Examples
+  def main do
+    correct = :rand.uniform(11) -1
+    
 
-      iex> GuessingGame.hello()
-      :world
+    guess =
+      IO.gets("Guess a number between 0 and 10: ")
+      |> String.trim()
 
-  """
-  def hello do
-    :world
+
+    if String.to_integer(guess) == correct do
+      IO.puts("You win!")
+    else
+      IO.puts("You lose!")
+    end
   end
 end
